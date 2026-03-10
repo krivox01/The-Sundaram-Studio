@@ -3,917 +3,673 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="The Sundaram Studio – Premium photography studio for weddings, pre-weddings, events, portraits and studio shoots. Book your timeless session today.">
-<meta name="keywords" content="Photography Studio, Wedding Photographer, Professional Photography Services, portrait photographer, event photography, The Sundaram Studio">
+<meta name="description" content="The Sundaram Studio – Premium photography for weddings, pre-weddings, events, portraits and studio shoots. Timeless images crafted with artistry and precision.">
+<meta name="keywords" content="Photography Studio, Wedding Photographer, Professional Photography Services, portrait photography, event photography, The Sundaram Studio">
 <meta name="theme-color" content="#8B5CF6">
 <title>The Sundaram Studio | Timeless Photography – Weddings, Events & Portraits</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,200;1,300;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ═══════════════════════════════════════════
-   DESIGN TOKENS
-═══════════════════════════════════════════ */
-:root {
-  --purple:       #8B5CF6;
-  --purple-dk:    #6D28D9;
-  --purple-lt:    #C4B5FD;
-  --purple-bg:    #EDE9FE;
-  --teal:         #14B8A6;
-  --teal-dk:      #0D9488;
-  --teal-lt:      #5EEAD4;
-  --teal-bg:      #CCFBF1;
-  --coral:        #F43F5E;
-  --coral-dk:     #E11D48;
-  --coral-lt:     #FDA4AF;
-  --bg:           #F1F5F9;
-  --bg2:          #E8EDF5;
-  --bg3:          #D1D9E6;
-  --white:        #FFFFFF;
-  --ink:          #0F172A;
-  --ink2:         #1E293B;
-  --ink3:         #475569;
-  --ink4:         #94A3B8;
-  --ff-h:         'Raleway', sans-serif;
-  --ff-b:         'Nunito', sans-serif;
-  --r:            14px;
-  --r-lg:         22px;
-  --r-xl:         32px;
-  --ease:         cubic-bezier(.4,0,.2,1);
-  --ease-spring:  cubic-bezier(.175,.885,.32,1.275);
-  --sh-sm:        0 2px 12px rgba(139,92,246,.1);
-  --sh-md:        0 8px 32px rgba(139,92,246,.15);
-  --sh-lg:        0 20px 60px rgba(139,92,246,.2);
+:root{
+  --purple:#8B5CF6;--purple-dk:#6D28D9;--purple-lt:#C4B5FD;--purple-bg:#EDE9FE;
+  --teal:#14B8A6;--teal-dk:#0D9488;--teal-lt:#5EEAD4;--teal-bg:#CCFBF1;
+  --coral:#F43F5E;--coral-dk:#E11D48;--coral-lt:#FDA4AF;
+  --bg:#F1F5F9;--bg-card:#FFFFFF;--bg-dark:#0D1117;--bg-dark2:#161B22;
+  --ink:#0F172A;--ink2:#334155;--ink3:#64748B;--ink4:#94A3B8;
+  --divider:#E2E8F0;
+  --ff-h:'Raleway',sans-serif;--ff-b:'Nunito',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);--ease-sp:cubic-bezier(.175,.885,.32,1.275);
+  --r:12px;--r-lg:20px;--r-xl:28px;
 }
-
-/* ═══════════════════════════════════════════
-   RESET & BASE
-═══════════════════════════════════════════ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
-body{font-family:var(--ff-b);background:var(--bg);color:var(--ink3);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:var(--ff-b);background:var(--bg);color:var(--ink2);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block;object-fit:cover}
 a{text-decoration:none;color:inherit}
 button{cursor:pointer;border:none;background:none;font-family:inherit}
 ::selection{background:var(--purple);color:#fff}
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:#f1f5f9}
 ::-webkit-scrollbar-thumb{background:linear-gradient(var(--purple),var(--teal));border-radius:2px}
 
-/* ═══════════════════════════════════════════
-   HEADER
-═══════════════════════════════════════════ */
-.site-header {
+/* ── HEADER ── */
+.site-header{
   position:fixed;top:0;left:0;right:0;z-index:900;
-  padding:22px 40px;
+  padding:22px 48px;
   display:flex;align-items:center;justify-content:space-between;
-  transition:background .4s var(--ease),padding .3s var(--ease),box-shadow .4s;
+  transition:background .4s var(--ease),padding .3s,box-shadow .4s;
 }
-.site-header.stuck {
-  background:rgba(255,255,255,.96);
-  backdrop-filter:blur(24px);
-  -webkit-backdrop-filter:blur(24px);
-  padding:14px 40px;
-  box-shadow:0 2px 24px rgba(0,0,0,.06);
+.site-header.stuck{
+  background:rgba(255,255,255,.97);backdrop-filter:blur(24px);
+  padding:13px 48px;box-shadow:0 1px 28px rgba(0,0,0,.07);
 }
-
-.brand {
-  display:flex;flex-direction:column;
+.logo-wm{
+  font-family:var(--ff-h);font-size:1.1rem;font-weight:800;letter-spacing:.02em;
+  color:#fff;transition:color .3s;
 }
-.brand-name {
-  font-family:var(--ff-h);font-size:1.25rem;font-weight:800;
-  color:#fff;letter-spacing:.02em;line-height:1;
-  transition:color .3s;
+.site-header.stuck .logo-wm{color:var(--ink)}
+.logo-wm em{font-style:normal;color:var(--coral-lt)}
+.site-header.stuck .logo-wm em{color:var(--coral)}
+.logo-sub{
+  font-size:.47rem;font-weight:400;letter-spacing:.48em;text-transform:uppercase;
+  color:rgba(255,255,255,.48);transition:color .3s;margin-top:2px;
 }
-.site-header.stuck .brand-name { color:var(--ink); }
-.brand-name em { font-style:normal;color:var(--coral); }
-.brand-tag {
-  font-size:.5rem;font-weight:500;letter-spacing:.4em;text-transform:uppercase;
-  color:rgba(255,255,255,.55);margin-top:3px;
-  transition:color .3s;
-}
-.site-header.stuck .brand-tag { color:var(--ink4); }
-
-.desk-nav { display:none;gap:30px; }
-@media(min-width:940px){.desk-nav{display:flex}}
-.desk-nav a {
-  font-size:.73rem;font-weight:600;letter-spacing:.07em;
-  color:rgba(255,255,255,.8);position:relative;padding-bottom:3px;
-  transition:color .2s;
-}
-.site-header.stuck .desk-nav a { color:var(--ink3); }
-.desk-nav a::after {
-  content:'';position:absolute;bottom:0;left:0;
-  width:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--teal));
-  border-radius:1px;transition:width .3s var(--ease);
-}
-.desk-nav a:hover { color:var(--purple); }
-.desk-nav a:hover::after { width:100%; }
-
-.hdr-btn {
-  display:none;align-items:center;gap:8px;
+.site-header.stuck .logo-sub{color:var(--ink4)}
+.desk-nav{display:none;gap:34px}
+@media(min-width:960px){.desk-nav{display:flex}}
+.desk-nav a{
   font-family:var(--ff-h);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:#fff;padding:11px 24px;border-radius:50px;
-  background:linear-gradient(135deg,var(--purple),var(--teal));
-  box-shadow:0 4px 18px rgba(139,92,246,.4);
+  color:rgba(255,255,255,.74);position:relative;padding-bottom:4px;transition:color .2s;
+}
+.site-header.stuck .desk-nav a{color:var(--ink3)}
+.desk-nav a::after{
+  content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;
+  background:linear-gradient(90deg,var(--purple),var(--teal));
+  border-radius:1px;transform:translateX(-50%);transition:width .3s var(--ease);
+}
+.desk-nav a:hover{color:var(--purple)}
+.desk-nav a:hover::after{width:100%}
+.hdr-right{display:none;align-items:center;gap:12px}
+@media(min-width:960px){.hdr-right{display:flex}}
+.hdr-phone{
+  font-size:.67rem;font-weight:600;letter-spacing:.06em;
+  color:rgba(255,255,255,.58);transition:color .3s;
+}
+.site-header.stuck .hdr-phone{color:var(--ink3)}
+.hdr-phone:hover{color:var(--teal)}
+.hdr-cta{
+  font-family:var(--ff-h);font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;background:linear-gradient(135deg,var(--purple),var(--teal));
+  padding:10px 22px;border-radius:50px;
+  box-shadow:0 4px 16px rgba(139,92,246,.4);
   transition:transform .2s,box-shadow .2s,filter .2s;
 }
-@media(min-width:940px){.hdr-btn{display:flex}}
-.hdr-btn:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(139,92,246,.5);filter:brightness(1.06)}
-
-.nav-toggle{display:flex;flex-direction:column;gap:5px;padding:5px}
-@media(min-width:940px){.nav-toggle{display:none}}
-.nav-toggle span {
-  display:block;width:22px;height:2px;background:#fff;border-radius:1px;
+.hdr-cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(139,92,246,.5);filter:brightness(1.07)}
+.nav-burger{display:flex;flex-direction:column;gap:5px;padding:5px}
+@media(min-width:960px){.nav-burger{display:none}}
+.nav-burger span{
+  display:block;width:24px;height:2px;background:#fff;border-radius:1px;
   transition:transform .32s var(--ease),opacity .25s,background .3s;
 }
-.site-header.stuck .nav-toggle span { background:var(--ink); }
-.nav-toggle.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.nav-toggle.on span:nth-child(2){opacity:0}
-.nav-toggle.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-.mob-nav {
+.site-header.stuck .nav-burger span{background:var(--ink)}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-nav{
   position:fixed;top:0;right:-100%;width:min(320px,90vw);height:100%;
-  background:var(--white);box-shadow:-8px 0 40px rgba(0,0,0,.12);
-  padding:90px 40px 48px;display:flex;flex-direction:column;
-  transition:right .42s cubic-bezier(.77,0,.175,1);z-index:905;overflow:auto;
+  background:var(--bg-card);box-shadow:-8px 0 48px rgba(0,0,0,.12);
+  padding:100px 44px 52px;display:flex;flex-direction:column;
+  transition:right .44s cubic-bezier(.77,0,.175,1);z-index:905;overflow:auto;
 }
-.mob-nav.open { right:0; }
-.mob-nav a {
-  font-family:var(--ff-h);font-size:1.75rem;font-weight:400;
-  color:var(--ink3);padding:11px 0;
-  border-bottom:1px solid var(--bg2);
+.mob-nav.open{right:0}
+.mob-nav a{
+  font-family:var(--ff-h);font-size:2rem;font-weight:300;color:var(--ink2);
+  padding:12px 0;border-bottom:1px solid var(--divider);
   display:flex;align-items:center;gap:12px;
   transition:color .2s,padding-left .22s;
-  counter-increment:mob-item;
 }
-.mob-nav { counter-reset:mob-item; }
-.mob-nav a::before {
-  content:counter(mob-item,decimal-leading-zero);
-  font-family:var(--ff-b);font-size:.54rem;font-weight:600;
-  color:var(--purple);letter-spacing:.14em;
-}
-.mob-nav a:hover{color:var(--purple);padding-left:8px}
-.mob-wa {
-  margin-top:auto;padding-top:28px;
-  display:flex;align-items:center;gap:10px;
-}
-.mob-wa a {
+.mob-nav a:hover{color:var(--purple);padding-left:10px}
+.mob-nav-wa{margin-top:auto;padding-top:28px}
+.mob-nav-wa a{
   display:inline-flex;align-items:center;gap:8px;
-  font-size:.76rem;font-weight:600;letter-spacing:.06em;
-  color:#25D366;border:none;padding:0;counter-increment:none;
-  font-family:var(--ff-b);
+  font-family:var(--ff-b);font-size:.8rem;font-weight:600;color:#25D366;
 }
-.mob-wa a::before{display:none}
-.mob-wa a:hover{color:#1a9e4a;padding-left:0}
-
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:904;backdrop-filter:blur(4px)}
+.mob-nav-wa a:hover{color:#1a9e4a}
+.overlay{display:none;position:fixed;inset:0;background:rgba(10,10,20,.5);z-index:904;backdrop-filter:blur(5px)}
 .overlay.show{display:block}
 
-/* ═══════════════════════════════════════════
-   HERO
-═══════════════════════════════════════════ */
-.hero {
+/* ── HERO ── */
+.hero{
   position:relative;height:100dvh;min-height:660px;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;
+  display:flex;align-items:flex-end;overflow:hidden;
 }
-
-.hero-bg {
+.hero-bg{
   position:absolute;inset:0;
   background:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800&q=85') center/cover no-repeat;
-  animation:heroKB 20s ease-in-out infinite alternate;
+  animation:heroZoom 20s ease-in-out infinite alternate;
 }
-@keyframes heroKB{from{transform:scale(1.04)}to{transform:scale(1.12)}}
-
-.hero-scrim {
+@keyframes heroZoom{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+.hero-vig{
   position:absolute;inset:0;
-  background:linear-gradient(
-    160deg,
-    rgba(15,23,42,.9) 0%,
-    rgba(15,23,42,.7) 40%,
-    rgba(15,23,42,.35) 75%,
-    rgba(15,23,42,.6) 100%
-  );
+  background:
+    linear-gradient(180deg,rgba(13,17,23,.35) 0%,transparent 30%,transparent 50%,rgba(13,17,23,.92) 100%),
+    linear-gradient(90deg,rgba(13,17,23,.7) 0%,transparent 65%);
 }
-
-/* Colour mesh overlay */
-.hero-mesh {
+.hero-glow{
   position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(ellipse at 70% 20%,rgba(139,92,246,.22) 0%,transparent 50%),
-    radial-gradient(ellipse at 20% 80%,rgba(20,184,166,.18) 0%,transparent 50%),
-    radial-gradient(ellipse at 85% 75%,rgba(244,63,94,.12) 0%,transparent 40%);
+    radial-gradient(ellipse 60% 55% at 70% 25%,rgba(139,92,246,.2) 0%,transparent 55%),
+    radial-gradient(ellipse 45% 50% at 15% 70%,rgba(20,184,166,.14) 0%,transparent 55%),
+    radial-gradient(ellipse 35% 35% at 82% 78%,rgba(244,63,94,.11) 0%,transparent 50%);
 }
-
-/* Animated orbs */
-.hero-orbs { position:absolute;inset:0;overflow:hidden;pointer-events:none; }
-.orb {
-  position:absolute;border-radius:50%;filter:blur(80px);
-  animation:orbFloat linear infinite;
+.orb{
+  position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;
+  animation:orbDrift ease-in-out infinite;
 }
-.orb-1{width:500px;height:500px;top:-15%;right:5%;background:rgba(139,92,246,.18);animation-duration:22s}
-.orb-2{width:350px;height:350px;bottom:0%;left:0%;background:rgba(20,184,166,.16);animation-duration:18s;animation-delay:-7s}
-.orb-3{width:240px;height:240px;top:40%;right:25%;background:rgba(244,63,94,.12);animation-duration:15s;animation-delay:-4s}
-@keyframes orbFloat{
-  0%{transform:translate(0,0) scale(1)}
-  33%{transform:translate(28px,-42px) scale(1.05)}
-  66%{transform:translate(-20px,22px) scale(.96)}
-  100%{transform:translate(0,0) scale(1)}
+.orb-a{width:500px;height:500px;top:-8%;right:2%;background:rgba(139,92,246,.16);animation-duration:22s}
+.orb-b{width:340px;height:340px;bottom:10%;left:2%;background:rgba(20,184,166,.14);animation-duration:17s;animation-delay:-6s}
+.orb-c{width:220px;height:220px;top:45%;right:22%;background:rgba(244,63,94,.11);animation-duration:14s;animation-delay:-3s}
+@keyframes orbDrift{
+  0%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.04)}
+  66%{transform:translate(-18px,24px) scale(.97)}100%{transform:translate(0,0) scale(1)}
 }
-
-.hero-content {
-  position:relative;z-index:2;
-  text-align:center;padding:0 28px;max-width:840px;
-  animation:hIn 1.4s cubic-bezier(0,0,.2,1) both;
+.hero-grain{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");
+  opacity:.8;
 }
-@keyframes hIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
-
-.hero-pill {
-  display:inline-flex;align-items:center;gap:10px;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
-  backdrop-filter:blur(12px);
-  font-family:var(--ff-h);font-size:.6rem;font-weight:700;letter-spacing:.45em;text-transform:uppercase;
-  color:rgba(255,255,255,.9);padding:8px 20px;border-radius:50px;
-  margin-bottom:26px;
-  animation:hIn 1.4s .2s both;
+.hero-scanlines{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.007) 3px,rgba(255,255,255,.007) 4px);
 }
-.hero-pill-dot{width:7px;height:7px;border-radius:50%;background:var(--coral);animation:dotPulse 2s ease-in-out infinite}
-@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
-
-.hero h1 {
+.hero-side{
+  position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:3;
+  writing-mode:vertical-lr;
+  font-family:var(--ff-h);font-size:.5rem;font-weight:700;letter-spacing:.5em;text-transform:uppercase;
+  color:rgba(255,255,255,.22);padding:0 20px;
+}
+.hero-content{position:relative;z-index:4;padding:0 48px 72px;width:100%;max-width:920px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:14px;
+  font-family:var(--ff-h);font-size:.57rem;font-weight:700;letter-spacing:.55em;text-transform:uppercase;
+  color:rgba(255,255,255,.52);margin-bottom:20px;
+  animation:fadeUp 1.3s .2s both;
+}
+.hero-eyebrow-bar{width:36px;height:1.5px;background:linear-gradient(90deg,var(--coral-lt),transparent)}
+.hero-h1{
   font-family:var(--ff-h);
-  font-size:clamp(2.5rem,6.5vw,5.2rem);
-  font-weight:800;line-height:1.08;
-  color:#fff;letter-spacing:-.015em;
+  font-size:clamp(2.8rem,7.5vw,6.4rem);
+  font-weight:800;line-height:1.02;letter-spacing:-.02em;color:#fff;
   margin-bottom:24px;
-  animation:hIn 1.4s .4s both;
+  animation:fadeUp 1.3s .4s both;
 }
-.hero h1 .hl-purple {
+.hero-h1 .italic-line{
+  font-style:italic;font-weight:300;display:block;
   background:linear-gradient(135deg,var(--purple-lt),var(--teal-lt));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
 }
-.hero h1 em { font-style:italic;color:var(--coral-lt); }
-
-.hero-sub {
-  font-size:clamp(.84rem,1.9vw,1rem);font-weight:300;line-height:1.85;
-  color:rgba(255,255,255,.68);max-width:540px;margin:0 auto 44px;
-  animation:hIn 1.4s .6s both;
+.hero-h1 .coral-word{color:var(--coral-lt)}
+.hero-sub{
+  font-family:var(--ff-b);font-size:clamp(.86rem,1.8vw,1rem);font-weight:300;
+  line-height:1.88;letter-spacing:.04em;color:rgba(255,255,255,.62);
+  max-width:520px;margin-bottom:44px;
+  animation:fadeUp 1.3s .6s both;
 }
-
-.hero-btns {
-  display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
-  animation:hIn 1.4s .8s both;
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;animation:fadeUp 1.3s .8s both}
+.hero-stats{
+  position:absolute;bottom:0;left:0;right:0;z-index:4;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(255,255,255,.08);
+  animation:fadeUp 1.3s 1s both;
 }
+.hst{
+  padding:17px 0;text-align:center;
+  border-right:1px solid rgba(255,255,255,.06);
+}
+.hst:last-child{border-right:none}
+.hst-n{font-family:var(--ff-h);font-size:1.5rem;font-weight:800;line-height:1;color:#fff}
+.hst-n sup{font-size:.7em;color:var(--coral-lt);vertical-align:super}
+.hst-l{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:4px}
+.scroll-cue{
+  position:absolute;right:48px;bottom:90px;z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:fadeUp 1.3s 1.2s both;
+}
+@media(max-width:600px){.scroll-cue,.hero-side{display:none}}
+.scroll-cue-label{
+  font-family:var(--ff-h);font-size:.48rem;letter-spacing:.42em;text-transform:uppercase;
+  color:rgba(255,255,255,.32);writing-mode:vertical-lr;
+}
+.scroll-cue-track{width:1px;height:52px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.scroll-cue-fill{
+  position:absolute;top:-100%;left:0;right:0;height:100%;
+  background:linear-gradient(to bottom,transparent,var(--purple-lt),var(--teal-lt));
+  animation:scrollFill 2.4s ease-in-out infinite;
+}
+@keyframes scrollFill{0%{top:-100%}100%{top:100%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 
-/* Buttons */
-.btn {
-  display:inline-flex;align-items:center;gap:9px;
-  font-family:var(--ff-h);font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--ff-h);font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
   padding:14px 32px;border-radius:50px;
-  transition:transform .22s var(--ease),box-shadow .22s,filter .22s,background .22s;
+  transition:transform .22s var(--ease),box-shadow .22s,filter .2s,background .2s;
 }
 .btn:hover{transform:translateY(-3px)}
-
-.btn-purple {
+.btn-primary{
   background:linear-gradient(135deg,var(--purple),var(--purple-dk));
-  color:#fff;box-shadow:0 4px 22px rgba(139,92,246,.45);
+  color:#fff;box-shadow:0 6px 24px rgba(139,92,246,.42);
 }
-.btn-purple:hover{box-shadow:0 8px 32px rgba(139,92,246,.55);filter:brightness(1.08)}
-
-.btn-wa {
-  background:#25D366;color:#fff;
-  box-shadow:0 4px 18px rgba(37,211,102,.4);
-}
-.btn-wa:hover{background:#1eb556;box-shadow:0 8px 28px rgba(37,211,102,.5)}
+.btn-primary:hover{box-shadow:0 10px 36px rgba(139,92,246,.52);filter:brightness(1.07)}
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 6px 22px rgba(37,211,102,.38)}
+.btn-wa:hover{background:#1eb556;box-shadow:0 10px 30px rgba(37,211,102,.48)}
 .btn-wa svg{width:16px;height:16px;fill:#fff;flex-shrink:0}
+.btn-outline{
+  background:rgba(255,255,255,.1);color:#fff;
+  border:1.5px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);
+}
+.btn-outline:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.6)}
+.btn-white{background:#fff;color:var(--purple);box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.btn-white:hover{background:var(--purple-bg)}
 
-.btn-ghost-w {
-  background:rgba(255,255,255,.12);color:#fff;
-  border:1.5px solid rgba(255,255,255,.35);
-  backdrop-filter:blur(8px);
-}
-.btn-ghost-w:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.6)}
-
-.btn-purple-outline {
-  background:transparent;color:var(--purple);
-  border:2px solid var(--purple);
-}
-.btn-purple-outline:hover{background:var(--purple);color:#fff}
-
-/* Hero bottom bar */
-.hero-bottom {
-  position:absolute;bottom:0;left:0;right:0;z-index:2;
-  display:grid;grid-template-columns:repeat(4,1fr);
-  background:rgba(255,255,255,.07);
-  backdrop-filter:blur(16px);
-  border-top:1px solid rgba(255,255,255,.1);
-  animation:hIn 1.4s 1.1s both;
-}
-.hb-item {
-  padding:18px 12px;text-align:center;
-  border-right:1px solid rgba(255,255,255,.08);
-}
-.hb-item:last-child{border-right:none}
-.hb-n {
-  font-family:var(--ff-h);font-size:1.6rem;font-weight:800;
-  color:#fff;line-height:1;
-}
-.hb-n span{color:var(--coral-lt)}
-.hb-l {
-  font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;
-  color:rgba(255,255,255,.5);margin-top:4px;
-}
-
-/* Scroll hint */
-.hero-scroll {
-  position:absolute;left:40px;bottom:88px;z-index:2;
-  display:flex;align-items:center;gap:10px;
-  animation:hIn 1.4s 1.3s both;
-}
-@media(max-width:600px){.hero-scroll{display:none}}
-.hero-scroll span{
-  font-size:.53rem;letter-spacing:.32em;text-transform:uppercase;
-  color:rgba(255,255,255,.45);
-}
-.scroll-line{width:44px;height:1px;background:rgba(255,255,255,.2);position:relative;overflow:hidden;border-radius:1px}
-.scroll-line::after{
-  content:'';position:absolute;top:0;left:-100%;bottom:0;width:100%;
-  background:linear-gradient(90deg,transparent,var(--purple-lt),transparent);
-  animation:scanLine 2s ease-in-out infinite;
-}
-@keyframes scanLine{to{left:100%}}
-
-/* ═══════════════════════════════════════════
-   REVEAL SYSTEM
-═══════════════════════════════════════════ */
+/* ── REVEALS ── */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .72s var(--ease),transform .72s var(--ease)}
-.rv.in{opacity:1;transform:none}
-.rvL{opacity:0;transform:translateX(-26px);transition:opacity .72s var(--ease),transform .72s var(--ease)}
-.rvL.in{opacity:1;transform:none}
-.rvR{opacity:0;transform:translateX(26px);transition:opacity .72s var(--ease),transform .72s var(--ease)}
-.rvR.in{opacity:1;transform:none}
-.rvS{opacity:0;transform:scale(.95);transition:opacity .65s var(--ease),transform .65s var(--ease)}
-.rvS.in{opacity:1;transform:none}
+.rvL{opacity:0;transform:translateX(-28px);transition:opacity .72s var(--ease),transform .72s var(--ease)}
+.rvR{opacity:0;transform:translateX(28px);transition:opacity .72s var(--ease),transform .72s var(--ease)}
+.rv.in,.rvL.in,.rvR.in{opacity:1;transform:none}
 
-/* ═══════════════════════════════════════════
-   SHARED SECTION
-═══════════════════════════════════════════ */
-.section{padding:96px 32px}
-.si{max-width:1180px;margin:0 auto}
-
-.eyebrow {
-  display:inline-flex;align-items:center;gap:10px;
-  font-family:var(--ff-h);font-size:.58rem;font-weight:700;letter-spacing:.44em;text-transform:uppercase;
+/* ── SECTION SHARED ── */
+.section{padding:104px 48px}
+.si{max-width:1220px;margin:0 auto}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--ff-h);font-size:.57rem;font-weight:700;letter-spacing:.5em;text-transform:uppercase;
   color:var(--purple);margin-bottom:14px;
 }
-.eyebrow::before{content:'';width:24px;height:2.5px;background:linear-gradient(90deg,var(--purple),var(--teal));border-radius:2px}
-
-.sec-title {
+.eyebrow::before{content:'';width:28px;height:2.5px;background:linear-gradient(90deg,var(--purple),var(--teal));border-radius:1px}
+.sec-title{
   font-family:var(--ff-h);
-  font-size:clamp(2rem,4.8vw,3.2rem);
-  font-weight:800;line-height:1.1;color:var(--ink);margin-bottom:18px;
+  font-size:clamp(2.1rem,4.8vw,3.4rem);
+  font-weight:800;line-height:1.08;letter-spacing:-.015em;color:var(--ink);margin-bottom:18px;
 }
 .sec-title em{font-style:italic;font-weight:300;color:var(--purple)}
 .sec-title .teal{color:var(--teal)}
+.sec-title .coral{color:var(--coral)}
+.sec-body{font-size:.9rem;font-weight:300;color:var(--ink3);line-height:1.95;max-width:560px}
+.grad-bar{width:56px;height:3.5px;background:linear-gradient(90deg,var(--purple),var(--teal),var(--coral));border-radius:2px;margin:22px 0}
 
-.sec-body {
-  font-size:.88rem;font-weight:300;
-  color:var(--ink3);line-height:1.95;max-width:560px;
-}
-
-.grad-rule{
-  width:52px;height:3px;
-  background:linear-gradient(90deg,var(--purple),var(--teal),var(--coral));
-  border-radius:2px;margin:22px 0;
-}
-
-/* ═══════════════════════════════════════════
-   ABOUT
-═══════════════════════════════════════════ */
-#about{background:var(--white)}
+/* ── ABOUT ── */
+#about{background:var(--bg-card)}
 .about-grid{display:grid;gap:72px;align-items:center}
-@media(min-width:820px){.about-grid{grid-template-columns:1fr 1fr}}
-
-/* Photo mosaic */
-.about-mosaic{position:relative;padding:0 24px 24px 0}
-.mosaic-main{
+@media(min-width:840px){.about-grid{grid-template-columns:1fr 1fr}}
+.about-collage{position:relative;padding-bottom:48px}
+.ac-main{border-radius:var(--r-xl);overflow:hidden;aspect-ratio:3/4;box-shadow:0 24px 64px rgba(139,92,246,.18)}
+.ac-main img{width:100%;height:100%}
+.ac-float{
+  position:absolute;bottom:0;right:-20px;
+  width:min(190px,42%);aspect-ratio:4/3;
   border-radius:var(--r-lg);overflow:hidden;
-  aspect-ratio:4/5;box-shadow:var(--sh-lg);
+  border:5px solid var(--bg-card);box-shadow:0 12px 36px rgba(0,0,0,.15);
 }
-.mosaic-main img{width:100%;height:100%}
-.mosaic-float{
-  position:absolute;bottom:-8px;right:-8px;
-  width:min(170px,38%);aspect-ratio:1;
-  border-radius:var(--r);overflow:hidden;
-  box-shadow:var(--sh-md);
-  border:5px solid var(--white);
+.ac-float img{width:100%;height:100%}
+.ac-ring{
+  position:absolute;top:-20px;left:-20px;
+  width:100px;height:100px;border-radius:50%;
+  border:2px solid rgba(139,92,246,.2);pointer-events:none;
 }
-.mosaic-float img{width:100%;height:100%}
-/* Coloured badge */
-.mosaic-badge{
-  position:absolute;top:20px;left:-18px;
+.ac-ring::after{
+  content:'';position:absolute;inset:14px;border-radius:50%;
+  border:2px solid rgba(20,184,166,.18);
+}
+.ac-dot-grid{
+  position:absolute;bottom:20px;left:-30px;width:80px;height:80px;
+  background-image:radial-gradient(rgba(139,92,246,.25) 1.5px,transparent 1.5px);
+  background-size:10px 10px;pointer-events:none;
+}
+.ac-badge{
+  position:absolute;top:32px;right:-14px;
   background:linear-gradient(135deg,var(--purple),var(--purple-dk));
-  color:#fff;border-radius:var(--r);padding:18px 18px;
-  text-align:center;min-width:110px;
-  box-shadow:var(--sh-md);
+  color:#fff;border-radius:var(--r-lg);padding:18px 20px;text-align:center;min-width:120px;
+  box-shadow:0 12px 32px rgba(139,92,246,.35);
 }
-.mb-n{font-family:var(--ff-h);font-size:2rem;font-weight:800;color:#fff;line-height:1}
-.mb-n span{color:var(--coral-lt)}
-.mb-l{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:4px}
-
-/* decorative ring */
-.mosaic-ring{
-  position:absolute;top:-14px;right:8px;
-  width:90px;height:90px;
-  border-radius:50%;
-  border:2.5px solid rgba(139,92,246,.25);
-}
-.mosaic-ring::after{
-  content:'';position:absolute;inset:12px;border-radius:50%;
-  border:2.5px solid rgba(20,184,166,.25);
-}
-
-.about-chips{
-  display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;
-}
+.ac-badge-n{font-family:var(--ff-h);font-size:2.2rem;font-weight:800;line-height:1;color:#fff}
+.ac-badge-n sup{font-size:.6em;color:var(--coral-lt);vertical-align:super}
+.ac-badge-l{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:5px}
+.about-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .chip{
-  display:inline-flex;align-items:center;gap:7px;
-  background:var(--bg);border:1.5px solid var(--bg3);
-  border-radius:50px;padding:8px 16px;
-  font-size:.76rem;font-weight:600;color:var(--ink2);
-  transition:border-color .2s,background .2s,color .2s;
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--bg);border:1.5px solid var(--divider);border-radius:50px;
+  padding:8px 18px;font-family:var(--ff-b);font-size:.77rem;font-weight:600;color:var(--ink2);
+  transition:all .2s;
 }
-.chip:hover{border-color:var(--purple);background:var(--purple-bg);color:var(--purple)}
-.chip-icon{font-size:.9rem}
+.chip:hover{background:var(--purple-bg);border-color:var(--purple-lt);color:var(--purple)}
+.chip-i{font-size:1rem}
 
-/* ═══════════════════════════════════════════
-   SERVICES
-═══════════════════════════════════════════ */
-#services{
-  background:var(--bg);
-  position:relative;overflow:hidden;
-}
+/* ── SERVICES ── */
+#services{background:var(--bg);position:relative;overflow:hidden}
 #services::before{
-  content:'';position:absolute;top:-100px;right:-80px;
-  width:400px;height:400px;border-radius:50%;
-  background:radial-gradient(circle,rgba(139,92,246,.06) 0%,transparent 70%);
-  pointer-events:none;
+  content:'';position:absolute;top:-80px;right:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,.05) 0%,transparent 70%);pointer-events:none;
 }
-.svc-header{text-align:center;margin-bottom:56px}
-.svc-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
-}
+.svc-hdr{text-align:center;margin-bottom:60px}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 @media(min-width:700px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1060px){.svc-grid{grid-template-columns:repeat(5,1fr)}}
-
 .svc-card{
-  background:var(--white);
-  border-radius:var(--r-lg);
-  padding:34px 22px 28px;
-  border:1.5px solid transparent;
-  box-shadow:0 2px 14px rgba(0,0,0,.05);
-  transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;
+  background:var(--bg-card);border-radius:var(--r-xl);padding:34px 24px 30px;
+  border:1.5px solid transparent;box-shadow:0 2px 16px rgba(0,0,0,.04);
   position:relative;overflow:hidden;
-  cursor:default;
+  transition:transform .32s var(--ease),box-shadow .32s,border-color .32s;
 }
-.svc-card::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(145deg,rgba(139,92,246,.04),rgba(20,184,166,.04));
-  opacity:0;transition:opacity .35s;
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--purple),var(--teal),var(--coral));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);
 }
-.svc-card:hover{transform:translateY(-7px);box-shadow:var(--sh-md);border-color:var(--purple-bg)}
-.svc-card:hover::after{opacity:1}
-
-.svc-ico-wrap{
-  width:58px;height:58px;border-radius:16px;
-  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
-  margin-bottom:20px;
+.svc-card:hover{transform:translateY(-8px);box-shadow:0 16px 44px rgba(139,92,246,.13);border-color:var(--purple-bg)}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-ico{
+  width:60px;height:60px;border-radius:16px;font-size:1.7rem;
+  display:flex;align-items:center;justify-content:center;
   background:linear-gradient(135deg,var(--purple-bg),var(--teal-bg));
-  transition:transform .3s var(--ease-spring);
+  margin-bottom:20px;transition:transform .3s var(--ease-sp);
 }
-.svc-card:hover .svc-ico-wrap{transform:scale(1.1) rotate(-4deg)}
+.svc-card:hover .svc-ico{transform:scale(1.1) rotate(-5deg)}
+.svc-name{font-family:var(--ff-h);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.3}
+.svc-desc{font-size:.73rem;font-weight:300;color:var(--ink3);line-height:1.82}
 
-.svc-name{
-  font-family:var(--ff-h);font-size:1.02rem;font-weight:700;
-  color:var(--ink);margin-bottom:10px;line-height:1.3;
-}
-.svc-desc{font-size:.72rem;font-weight:300;color:var(--ink3);line-height:1.8}
-
-/* ═══════════════════════════════════════════
-   GALLERY
-═══════════════════════════════════════════ */
-#gallery{background:var(--white)}
-.gal-tabs{
-  display:flex;flex-wrap:wrap;gap:8px;
-  margin:36px 0 28px;
-}
+/* ── GALLERY ── */
+#gallery{background:var(--bg-card)}
+.gal-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 32px}
 .tab{
-  font-family:var(--ff-h);font-size:.64rem;font-weight:700;
-  letter-spacing:.14em;text-transform:uppercase;
-  padding:9px 22px;border-radius:50px;
-  border:1.5px solid var(--bg3);color:var(--ink3);
+  font-family:var(--ff-h);font-size:.63rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:9px 24px;border-radius:50px;border:1.5px solid var(--divider);color:var(--ink3);
   transition:all .22s;
 }
 .tab.active,.tab:hover{
   background:linear-gradient(135deg,var(--purple),var(--teal));
-  color:#fff;border-color:transparent;
-  box-shadow:0 4px 14px rgba(139,92,246,.3);
+  color:#fff;border-color:transparent;box-shadow:0 4px 18px rgba(139,92,246,.28);
 }
-
 .gal-grid{columns:2;gap:12px}
 @media(min-width:600px){.gal-grid{columns:3}}
-@media(min-width:900px){.gal-grid{columns:4}}
-
+@media(min-width:920px){.gal-grid{columns:4}}
 .gal-item{
-  break-inside:avoid;margin-bottom:12px;
-  border-radius:var(--r);overflow:hidden;
-  position:relative;cursor:pointer;
-  box-shadow:0 2px 12px rgba(0,0,0,.07);
+  break-inside:avoid;margin-bottom:12px;border-radius:var(--r-lg);overflow:hidden;
+  position:relative;cursor:pointer;box-shadow:0 2px 14px rgba(0,0,0,.07);
 }
-.gal-item img{
-  width:100%;display:block;
-  transition:transform .55s var(--ease);
-}
+.gal-item img{width:100%;display:block;transition:transform .55s var(--ease)}
 .gal-item:hover img{transform:scale(1.07)}
-
-.gal-overlay{
+.gal-hover{
   position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(15,23,42,.78) 0%,rgba(15,23,42,.2) 50%,transparent 100%);
+  background:linear-gradient(to top,rgba(13,17,23,.8) 0%,rgba(13,17,23,.18) 50%,transparent 100%);
   opacity:0;transition:opacity .3s;
-  display:flex;align-items:flex-end;justify-content:space-between;
-  padding:16px;
+  display:flex;align-items:flex-end;justify-content:space-between;padding:18px 16px;
 }
-.gal-item:hover .gal-overlay{opacity:1}
-.gal-cat-label{
-  font-family:var(--ff-h);font-size:.58rem;font-weight:700;
-  letter-spacing:.18em;text-transform:uppercase;
-  color:rgba(255,255,255,.85);
+.gal-item:hover .gal-hover{opacity:1}
+.gal-label{
+  font-family:var(--ff-h);font-size:.57rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.85);
 }
-.gal-mag{
-  width:34px;height:34px;
-  background:rgba(255,255,255,.15);
-  backdrop-filter:blur(10px);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
+.gal-zoom{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
   border:1px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;
   transition:background .2s;
 }
-.gal-item:hover .gal-mag{background:rgba(139,92,246,.6)}
-.gal-mag svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+.gal-item:hover .gal-zoom{background:rgba(139,92,246,.6)}
+.gal-zoom svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2}
 
-/* ═══════════════════════════════════════════
-   LIGHTBOX
-═══════════════════════════════════════════ */
+/* ── LIGHTBOX ── */
 .lightbox{
   display:none;position:fixed;inset:0;z-index:9999;
-  background:rgba(10,5,20,.94);
-  align-items:center;justify-content:center;
-  backdrop-filter:blur(10px);padding:24px;
+  background:rgba(8,4,18,.95);align-items:center;justify-content:center;
+  padding:24px;backdrop-filter:blur(14px);
 }
 .lightbox.show{display:flex}
-.lb-wrap{
-  position:relative;max-width:min(1000px,94vw);
-  border-radius:var(--r-lg);overflow:hidden;
-  box-shadow:0 32px 100px rgba(0,0,0,.6);
-  animation:lbPop .32s var(--ease-spring) both;
+.lb-inner{
+  position:relative;max-width:min(1040px,94vw);
+  border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.65);
+  animation:lbIn .35s var(--ease-sp) both;
 }
-@keyframes lbPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-.lb-wrap img{width:100%;max-height:82vh;display:block}
+@keyframes lbIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+.lb-inner img{width:100%;max-height:84vh;display:block}
 .lb-close{
-  position:absolute;top:14px;right:14px;
-  width:38px;height:38px;
-  background:rgba(0,0,0,.5);backdrop-filter:blur(8px);
-  border-radius:50%;display:flex;align-items:center;justify-content:center;
-  color:#fff;font-size:1.1rem;border:1px solid rgba(255,255,255,.15);
+  position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;
   transition:background .2s,transform .2s;
 }
 .lb-close:hover{background:var(--coral);transform:rotate(90deg)}
-.lb-caption{
-  position:absolute;bottom:0;left:0;right:0;
-  padding:18px 22px;
-  background:linear-gradient(to top,rgba(0,0,0,.85),transparent);
-  font-family:var(--ff-h);font-size:.68rem;font-weight:700;
-  letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8);
+.lb-cap{
+  position:absolute;bottom:0;left:0;right:0;padding:22px 24px;
+  background:linear-gradient(to top,rgba(0,0,0,.88),transparent);
+  font-family:var(--ff-h);font-size:.66rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75);
 }
 
-/* ═══════════════════════════════════════════
-   WHY CHOOSE US
-═══════════════════════════════════════════ */
-#why{
-  background:var(--ink);
-  position:relative;overflow:hidden;
-}
+/* ── WHY ── */
+#why{background:var(--bg-dark);position:relative;overflow:hidden}
 #why::before{
   content:'';position:absolute;inset:0;
   background:
-    radial-gradient(ellipse at 15% 50%,rgba(139,92,246,.22) 0%,transparent 50%),
-    radial-gradient(ellipse at 85% 50%,rgba(20,184,166,.18) 0%,transparent 50%),
+    radial-gradient(ellipse at 10% 50%,rgba(139,92,246,.2) 0%,transparent 55%),
+    radial-gradient(ellipse at 90% 50%,rgba(20,184,166,.16) 0%,transparent 55%),
     radial-gradient(ellipse at 50% 100%,rgba(244,63,94,.1) 0%,transparent 50%);
 }
-#why::after{
-  content:'';position:absolute;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,.04)'/%3E%3C/svg%3E");
+.why-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:32px 32px;
 }
 .why-inner{position:relative;z-index:2}
-.why-header{text-align:center;margin-bottom:56px}
-.why-header .eyebrow{color:var(--purple-lt)}
-.why-header .eyebrow::before{background:linear-gradient(90deg,var(--purple-lt),var(--teal-lt))}
-.why-header .sec-title{color:#fff}
-.why-header .sec-title em{
+.why-hdr{text-align:center;margin-bottom:60px}
+.why-hdr .eyebrow{color:var(--purple-lt)}
+.why-hdr .eyebrow::before{background:linear-gradient(90deg,var(--purple-lt),var(--teal-lt))}
+.why-hdr .sec-title{color:#fff}
+.why-hdr .sec-title em{
   background:linear-gradient(135deg,var(--purple-lt),var(--teal-lt));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
 }
-
-.why-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);gap:18px;
-}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media(min-width:700px){.why-grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1060px){.why-grid{grid-template-columns:repeat(5,1fr)}}
-
 .why-card{
-  background:rgba(255,255,255,.06);
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:var(--r-lg);
-  padding:30px 22px;text-align:center;
-  backdrop-filter:blur(8px);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--r-xl);padding:32px 22px;text-align:center;
+  backdrop-filter:blur(8px);position:relative;overflow:hidden;
   transition:transform .3s var(--ease),background .3s,border-color .3s;
-  position:relative;overflow:hidden;
 }
-.why-card::before{
+.why-card::after{
   content:'';position:absolute;top:0;left:0;right:0;height:2px;
   background:linear-gradient(90deg,transparent,var(--purple-lt),var(--teal-lt),transparent);
   opacity:0;transition:opacity .3s;
 }
-.why-card:hover{
-  transform:translateY(-6px);
-  background:rgba(255,255,255,.1);
-  border-color:rgba(139,92,246,.3);
-}
-.why-card:hover::before{opacity:1}
-
+.why-card:hover{transform:translateY(-7px);background:rgba(255,255,255,.09);border-color:rgba(139,92,246,.3)}
+.why-card:hover::after{opacity:1}
 .why-ico{
-  width:62px;height:62px;margin:0 auto 18px;
-  border-radius:50%;
-  background:rgba(255,255,255,.08);
-  display:flex;align-items:center;justify-content:center;font-size:1.7rem;
-  border:1.5px solid rgba(255,255,255,.14);
-  transition:transform .3s var(--ease-spring),background .3s;
+  width:66px;height:66px;margin:0 auto 20px;border-radius:50%;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.13);
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+  transition:transform .3s var(--ease-sp),background .3s;
 }
-.why-card:hover .why-ico{transform:scale(1.1);background:rgba(139,92,246,.25)}
+.why-card:hover .why-ico{transform:scale(1.1);background:rgba(139,92,246,.28)}
 .why-title{font-family:var(--ff-h);font-size:.98rem;font-weight:700;color:#fff;margin-bottom:10px}
-.why-text{font-size:.71rem;font-weight:300;color:rgba(255,255,255,.6);line-height:1.8}
+.why-text{font-size:.72rem;font-weight:300;color:rgba(255,255,255,.56);line-height:1.82}
 
-/* ═══════════════════════════════════════════
-   TESTIMONIALS
-═══════════════════════════════════════════ */
+/* ── TESTIMONIALS ── */
 #testimonials{background:var(--bg)}
-.testi-header{margin-bottom:52px}
-.testi-grid{
-  display:grid;gap:20px;
-}
+.testi-hdr{margin-bottom:56px}
+.testi-grid{display:grid;gap:20px}
 @media(min-width:700px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1000px){.testi-grid{grid-template-columns:repeat(4,1fr)}}
-
 .testi-card{
-  background:var(--white);
-  border-radius:var(--r-lg);
-  padding:30px 26px;
-  border:1.5px solid transparent;
-  box-shadow:0 2px 14px rgba(0,0,0,.05);
-  transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;
+  background:var(--bg-card);border-radius:var(--r-xl);padding:32px 28px;
+  border:1.5px solid transparent;box-shadow:0 2px 16px rgba(0,0,0,.04);
   position:relative;
+  transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;
 }
 .testi-card::before{
-  content:'"';position:absolute;top:18px;right:22px;
-  font-family:var(--ff-h);font-size:4.5rem;font-weight:800;line-height:.7;
-  color:var(--purple-bg);pointer-events:none;
+  content:'\201C';position:absolute;top:20px;right:24px;
+  font-family:var(--ff-h);font-size:5rem;font-weight:900;
+  line-height:.7;color:var(--purple-bg);pointer-events:none;
 }
-.testi-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md);border-color:var(--purple-bg)}
-
+.testi-card:hover{transform:translateY(-5px);box-shadow:0 16px 44px rgba(139,92,246,.1);border-color:var(--purple-bg)}
 .t-stars{display:flex;gap:3px;margin-bottom:14px}
-.t-stars span{font-size:.9rem;color:var(--amber, #F59E0B)}
-.t-stars span.filled{color:#F59E0B}
-
+.t-stars span{font-size:.88rem;color:var(--coral)}
 .t-text{
-  font-family:var(--ff-h);font-style:italic;font-size:.94rem;font-weight:400;
+  font-family:'Georgia',serif;font-style:italic;font-size:.94rem;
   color:var(--ink2);line-height:1.78;margin-bottom:22px;
 }
 .t-person{display:flex;align-items:center;gap:12px}
-.t-avatar{
+.t-av{
   width:44px;height:44px;border-radius:50%;flex-shrink:0;
   background:linear-gradient(135deg,var(--purple-bg),var(--teal-bg));
   display:flex;align-items:center;justify-content:center;
-  font-family:var(--ff-h);font-size:1rem;font-weight:700;color:var(--purple);
+  font-family:var(--ff-h);font-size:1.05rem;font-weight:800;color:var(--purple);
 }
-.t-name{font-family:var(--ff-h);font-size:.8rem;font-weight:700;color:var(--ink)}
-.t-type{font-size:.66rem;color:var(--ink4);margin-top:2px}
+.t-name{font-family:var(--ff-h);font-size:.82rem;font-weight:700;color:var(--ink)}
+.t-type{font-size:.66rem;color:var(--ink4);margin-top:3px}
 
-/* ═══════════════════════════════════════════
-   CTA BAND
-═══════════════════════════════════════════ */
-.cta-band{
-  padding:96px 32px;text-align:center;
-  background:linear-gradient(135deg,var(--purple-dk),var(--purple),var(--teal-dk));
-  position:relative;overflow:hidden;
-}
-.cta-band::before{
-  content:'';position:absolute;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='1.5' fill='rgba(255,255,255,.05)'/%3E%3C/svg%3E");
-}
-.cta-band-img{
+/* ── CTA BAND ── */
+.cta-band{position:relative;padding:106px 48px;text-align:center;overflow:hidden}
+.cta-band-bg{
   position:absolute;inset:0;
-  background:url('https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1400&q=70') center/cover;
-  opacity:.12;
+  background:url('https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1600&q=75') center/cover;
 }
-.cta-inner{position:relative;z-index:2;max-width:650px;margin:0 auto}
+.cta-band-scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(109,40,217,.92),rgba(13,148,132,.88));
+}
+.cta-inner{position:relative;z-index:2;max-width:660px;margin:0 auto}
 .cta-inner h2{
-  font-family:var(--ff-h);font-size:clamp(2rem,5vw,3.4rem);
-  font-weight:800;color:#fff;margin-bottom:18px;line-height:1.12;
+  font-family:var(--ff-h);font-size:clamp(2.2rem,5.5vw,3.8rem);
+  font-weight:800;color:#fff;margin-bottom:18px;line-height:1.1;letter-spacing:-.015em;
 }
-.cta-inner h2 em{font-style:italic;font-weight:300;color:var(--coral-lt)}
-.cta-inner p{
-  font-size:.88rem;color:rgba(255,255,255,.7);
-  line-height:1.85;margin-bottom:40px;
-}
+.cta-inner h2 em{font-style:italic;font-weight:300;color:rgba(255,255,255,.75)}
+.cta-inner p{font-size:.9rem;color:rgba(255,255,255,.7);line-height:1.85;margin-bottom:42px}
 .cta-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.btn-white{background:#fff;color:var(--purple);box-shadow:0 4px 20px rgba(0,0,0,.2)}
-.btn-white:hover{background:var(--purple-bg)}
 
-/* ═══════════════════════════════════════════
-   CONTACT
-═══════════════════════════════════════════ */
-#contact{background:var(--bg)}
-.contact-wrap{display:grid;gap:52px;max-width:1060px;margin:0 auto}
-@media(min-width:800px){.contact-wrap{grid-template-columns:1fr 1fr}}
-
-.ci-list{display:grid;gap:14px;margin-bottom:24px}
+/* ── CONTACT ── */
+#contact{background:var(--bg-card)}
+.contact-grid{display:grid;gap:56px;max-width:1080px;margin:0 auto}
+@media(min-width:820px){.contact-grid{grid-template-columns:1fr 1fr}}
+.ci-header{font-family:var(--ff-h);font-size:2rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+.ci-header em{font-style:italic;font-weight:300;color:var(--teal)}
+.ci-items{display:grid;gap:14px;margin:28px 0}
 .ci-row{
-  background:var(--white);border-radius:var(--r);
-  padding:18px 20px;border:1.5px solid var(--bg3);
-  display:flex;align-items:flex-start;gap:14px;
-  box-shadow:0 1px 8px rgba(0,0,0,.04);
-  transition:border-color .2s,box-shadow .2s;
+  background:var(--bg);border-radius:var(--r-lg);padding:18px 20px;
+  border:1.5px solid var(--divider);display:flex;align-items:flex-start;gap:14px;
+  box-shadow:0 1px 8px rgba(0,0,0,.03);transition:border-color .2s,box-shadow .2s;
 }
-.ci-row:hover{border-color:var(--purple-bg);box-shadow:var(--sh-sm)}
+.ci-row:hover{border-color:var(--purple-bg);box-shadow:0 4px 20px rgba(139,92,246,.08)}
 .ci-ico{
   width:42px;height:42px;flex-shrink:0;border-radius:12px;
   background:linear-gradient(135deg,var(--purple-bg),var(--teal-bg));
   display:flex;align-items:center;justify-content:center;font-size:1.05rem;
 }
-.ci-txt strong{
-  display:block;font-size:.65rem;font-weight:700;
-  letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink3);margin-bottom:4px;
+.ci-body strong{
+  display:block;font-family:var(--ff-h);font-size:.62rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px;
 }
-.ci-txt a,.ci-txt span{font-size:.82rem;font-weight:600;color:var(--purple)}
-.ci-txt a:hover{color:var(--purple-dk)}
-
-.map-frame{
-  border-radius:var(--r-lg);overflow:hidden;
-  height:200px;box-shadow:var(--sh-sm);
-  border:1.5px solid var(--bg3);
-  filter:saturate(.6) hue-rotate(-10deg);
-  transition:filter .3s;
+.ci-body a,.ci-body span{font-size:.82rem;font-weight:600;color:var(--purple)}
+.ci-body a:hover{color:var(--purple-dk)}
+.map-box{
+  border-radius:var(--r-xl);overflow:hidden;height:210px;
+  border:1.5px solid var(--divider);box-shadow:0 2px 14px rgba(0,0,0,.04);
+  filter:saturate(.55) hue-rotate(-5deg);transition:filter .3s;
 }
-.map-frame:hover{filter:saturate(1) hue-rotate(0deg)}
-.map-frame iframe{width:100%;height:100%;border:0;display:block}
-
-/* FORM CARD */
+.map-box:hover{filter:saturate(1) hue-rotate(0deg)}
+.map-box iframe{width:100%;height:100%;border:0;display:block}
 .form-card{
-  background:var(--white);border-radius:var(--r-xl);
-  padding:40px 36px;
-  box-shadow:var(--sh-md);
+  background:var(--bg-card);border-radius:var(--r-xl);padding:44px 40px;
   border:1.5px solid var(--purple-bg);
+  box-shadow:0 12px 44px rgba(139,92,246,.12);
   position:relative;overflow:hidden;
 }
 .form-card::before{
   content:'';position:absolute;top:0;left:0;right:0;height:4px;
   background:linear-gradient(90deg,var(--purple),var(--teal),var(--coral));
 }
-.fc-title{
-  font-family:var(--ff-h);font-size:1.8rem;font-weight:800;
-  color:var(--ink);margin-bottom:6px;
-}
+.fc-title{font-family:var(--ff-h);font-size:1.85rem;font-weight:800;color:var(--ink);margin-bottom:6px}
 .fc-title em{font-style:italic;font-weight:300;color:var(--teal)}
-.fc-sub{font-size:.78rem;color:var(--ink3);line-height:1.7;margin-bottom:28px}
-
+.fc-sub{font-size:.78rem;color:var(--ink3);line-height:1.72;margin-bottom:30px}
 .fg{margin-bottom:16px}
 .fg label{
   display:block;font-family:var(--ff-h);font-size:.6rem;font-weight:700;
-  letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink2);margin-bottom:7px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px;
 }
 .fg input,.fg select,.fg textarea{
-  width:100%;background:var(--bg);
-  border:1.5px solid var(--bg3);
-  color:var(--ink);padding:12px 16px;
-  font-family:var(--ff-b);font-size:.82rem;
-  border-radius:var(--r);outline:none;
-  transition:border-color .2s,box-shadow .2s;
-  -webkit-appearance:none;
+  width:100%;background:var(--bg);border:1.5px solid var(--divider);
+  color:var(--ink);padding:13px 16px;
+  font-family:var(--ff-b);font-size:.83rem;border-radius:var(--r);outline:none;
+  transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;
 }
 .fg input:focus,.fg select:focus,.fg textarea:focus{
-  border-color:var(--purple);
-  box-shadow:0 0 0 4px rgba(139,92,246,.1);
+  border-color:var(--purple);box-shadow:0 0 0 4px rgba(139,92,246,.1);
 }
 .fg select{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238B5CF6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 14px center;
+  background-repeat:no-repeat;background-position:right 15px center;
   padding-right:36px;cursor:pointer;background-color:var(--bg);
 }
 .fg select option{background:#fff;color:var(--ink)}
 .fg input::placeholder,.fg textarea::placeholder{color:var(--ink4)}
-.fg textarea{height:108px;resize:vertical}
-
-.wa-btn-submit{
-  width:100%;background:#25D366;color:#fff;
-  padding:15px;border-radius:50px;
-  font-family:var(--ff-h);font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+.fg textarea{height:112px;resize:vertical}
+.wa-submit{
+  width:100%;background:#25D366;color:#fff;padding:16px;border-radius:50px;
+  font-family:var(--ff-h);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
   display:flex;align-items:center;justify-content:center;gap:10px;
-  box-shadow:0 4px 20px rgba(37,211,102,.35);
+  box-shadow:0 6px 24px rgba(37,211,102,.35);
   transition:background .2s,transform .2s,box-shadow .2s;
 }
-.wa-btn-submit:hover{background:#1eb556;transform:translateY(-2px);box-shadow:0 6px 28px rgba(37,211,102,.45)}
-.wa-btn-submit svg{width:18px;height:18px;fill:#fff;flex-shrink:0}
-
+.wa-submit:hover{background:#1eb556;transform:translateY(-2px);box-shadow:0 10px 32px rgba(37,211,102,.45)}
+.wa-submit svg{width:18px;height:18px;fill:#fff;flex-shrink:0}
 .form-ok{
-  display:none;margin-top:14px;padding:13px 18px;
-  border-radius:var(--r);
-  background:rgba(37,211,102,.07);border:1.5px solid rgba(37,211,102,.3);
+  display:none;margin-top:14px;padding:13px 18px;border-radius:var(--r);
+  background:rgba(37,211,102,.07);border:1.5px solid rgba(37,211,102,.28);
   font-size:.76rem;color:#1a9e4a;text-align:center;letter-spacing:.05em;
 }
 
-/* ═══════════════════════════════════════════
-   FOOTER
-═══════════════════════════════════════════ */
+/* ── FOOTER ── */
 footer{
-  background:var(--ink);
-  padding:56px 32px 112px;text-align:center;
+  background:var(--bg-dark);padding:60px 48px 116px;text-align:center;
+  border-top:1px solid rgba(139,92,246,.15);
 }
-.footer-logo{
-  font-family:var(--ff-h);font-size:1.7rem;font-weight:800;
-  color:#fff;margin-bottom:6px;
+.ft-logo{font-family:var(--ff-h);font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:6px}
+.ft-logo em{font-style:italic;font-weight:300;color:var(--purple-lt)}
+.ft-sub{font-size:.52rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:32px}
+.ft-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:28px;margin-bottom:28px}
+.ft-nav a{
+  font-family:var(--ff-h);font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.32);transition:color .2s;
 }
-.footer-logo em{font-style:italic;font-weight:300;color:var(--purple-lt)}
-.footer-sub{font-size:.54rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:30px}
-.footer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;margin-bottom:28px}
-.footer-nav a{
-  font-family:var(--ff-h);font-size:.65rem;font-weight:600;
-  letter-spacing:.1em;text-transform:uppercase;
-  color:rgba(255,255,255,.35);transition:color .2s;
-}
-.footer-nav a:hover{color:var(--purple-lt)}
-.footer-copy{font-size:.62rem;color:rgba(255,255,255,.18)}
-.footer-copy a{color:rgba(139,92,246,.5)}
+.ft-nav a:hover{color:var(--purple-lt)}
+.ft-copy{font-size:.62rem;color:rgba(255,255,255,.17)}
+.ft-copy a{color:rgba(139,92,246,.55)}
 
-/* ═══════════════════════════════════════════
-   FLOATING WA
-═══════════════════════════════════════════ */
+/* ── FAB ── */
 .wa-fab{
-  position:fixed;bottom:26px;right:22px;z-index:800;
-  width:60px;height:60px;border-radius:50%;
-  background:#25D366;
+  position:fixed;bottom:28px;right:24px;z-index:800;
+  width:62px;height:62px;border-radius:50%;background:#25D366;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 24px rgba(37,211,102,.5);
-  animation:fabPulse 2.8s ease-in-out infinite;
-  transition:transform .2s;text-decoration:none;
+  box-shadow:0 6px 28px rgba(37,211,102,.5);
+  animation:fabPulse 2.8s ease-in-out infinite;transition:transform .2s;
 }
-.wa-fab:hover{transform:scale(1.1)}
+.wa-fab:hover{transform:scale(1.12)}
 .wa-fab svg{width:32px;height:32px;fill:#fff}
 @keyframes fabPulse{
-  0%,100%{box-shadow:0 4px 24px rgba(37,211,102,.5)}
-  50%{box-shadow:0 4px 44px rgba(37,211,102,.72)}
+  0%,100%{box-shadow:0 6px 28px rgba(37,211,102,.5)}
+  50%{box-shadow:0 6px 48px rgba(37,211,102,.72)}
 }
 
-/* ═══════════════════════════════════════════
-   RESPONSIVE
-═══════════════════════════════════════════ */
-@media(max-width:480px){
-  .section{padding:68px 18px}
-  .hero-content{padding:0 18px}
-  .hero-bottom{grid-template-columns:repeat(2,1fr)}
-  .hb-item:nth-child(2){border-right:none}
-  .site-header{padding:16px 18px}
-  .site-header.stuck{padding:12px 18px}
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .section{padding:72px 22px}
+  .hero-content{padding:0 22px 80px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .hst:nth-child(2){border-right:none}
+  .site-header{padding:16px 22px}
+  .site-header.stuck{padding:12px 22px}
   .svc-grid{grid-template-columns:1fr 1fr}
   .why-grid{grid-template-columns:1fr 1fr}
-  .form-card{padding:26px 20px}
-  footer{padding:44px 18px 100px}
-  .cta-band{padding:70px 20px}
+  .form-card{padding:28px 22px}
+  footer{padding:48px 22px 100px}
+  .cta-band{padding:78px 22px}
 }
 </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════
-     HEADER
-═══════════════════════════════════ -->
+<!-- HEADER -->
 <header class="site-header" id="siteHeader">
-  <a href="#" class="brand">
-    <span class="brand-name">The <em>Sundaram</em> Studio</span>
-    <span class="brand-tag">Photography &amp; Cinematics</span>
+  <a href="#" style="display:flex;flex-direction:column">
+    <span class="logo-wm">The <em>Sundaram</em> Studio</span>
+    <span class="logo-sub">Photography &amp; Cinematics</span>
   </a>
   <nav class="desk-nav">
     <a href="#about">About</a>
@@ -923,12 +679,12 @@ footer{
     <a href="#testimonials">Reviews</a>
     <a href="#contact">Contact</a>
   </nav>
-  <a href="https://wa.me/917976163784?text=Hi%2C%20I%20want%20to%20book%20a%20shoot%20with%20The%20Sundaram%20Studio!" target="_blank" rel="noopener" class="hdr-btn">
-    Book a Shoot
-  </a>
-  <button class="nav-toggle" id="navToggle" aria-label="Open navigation"><span></span><span></span><span></span></button>
+  <div class="hdr-right">
+    <a href="tel:+917976163784" class="hdr-phone">+91 79761 63784</a>
+    <a href="https://wa.me/917976163784?text=Hi%2C%20I%20want%20to%20book%20a%20shoot%20with%20The%20Sundaram%20Studio!" target="_blank" rel="noopener" class="hdr-cta">Book a Shoot</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
-
 <div class="overlay" id="overlay"></div>
 <nav class="mob-nav" id="mobNav">
   <a href="#about">About</a>
@@ -937,7 +693,7 @@ footer{
   <a href="#why">Why Us</a>
   <a href="#testimonials">Reviews</a>
   <a href="#contact">Contact</a>
-  <div class="mob-wa">
+  <div class="mob-nav-wa">
     <a href="https://wa.me/917976163784" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       +91 79761 63784
@@ -945,33 +701,28 @@ footer{
   </div>
 </nav>
 
-<!-- ═══════════════════════════════════
-     HERO
-═══════════════════════════════════ -->
+<!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-bg"></div>
-  <div class="hero-scrim"></div>
-  <div class="hero-mesh"></div>
-  <div class="hero-orbs">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
+  <div class="hero-vig"></div>
+  <div class="hero-glow"></div>
+  <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-scanlines"></div>
+  <div class="hero-side">Photography · Studio · Moments</div>
 
   <div class="hero-content">
-    <div class="hero-pill">
-      <span class="hero-pill-dot"></span>
-      Premium Photography Studio
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-bar"></div>Premium Photography Studio
     </div>
-    <h1>
-      <span class="hl-purple">Timeless Photography</span><br>
-      by <em>The Sundaram Studio</em>
+    <h1 class="hero-h1">
+      Timeless
+      <span class="italic-line">Photography</span>
+      by The <span class="coral-word">Sundaram</span> Studio
     </h1>
-    <p class="hero-sub">
-      Capturing weddings, celebrations and special moments with creativity, precision and an artistic soul that transforms each frame into a lasting memory.
-    </p>
+    <p class="hero-sub">Capturing weddings, celebrations and special moments with creativity, precision and an artistic soul that transforms every frame into a lasting memory.</p>
     <div class="hero-btns">
-      <a href="#gallery" class="btn btn-purple">View Our Portfolio</a>
+      <a href="#gallery" class="btn btn-primary">View Our Portfolio</a>
       <a href="https://wa.me/917976163784?text=Hi%2C%20I%20want%20to%20book%20a%20shoot%20with%20The%20Sundaram%20Studio!" target="_blank" rel="noopener" class="btn btn-wa">
         <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Book a Shoot on WhatsApp
@@ -979,117 +730,78 @@ footer{
     </div>
   </div>
 
-  <div class="hero-bottom">
-    <div class="hb-item"><div class="hb-n">900<span>+</span></div><div class="hb-l">Happy Clients</div></div>
-    <div class="hb-item"><div class="hb-n">10<span>+</span></div><div class="hb-l">Years Active</div></div>
-    <div class="hb-item"><div class="hb-n">60<span>+</span></div><div class="hb-l">Awards Won</div></div>
-    <div class="hb-item"><div class="hb-n">100<span>%</span></div><div class="hb-l">Satisfaction</div></div>
+  <div class="hero-stats">
+    <div class="hst"><div class="hst-n">900<sup>+</sup></div><div class="hst-l">Happy Clients</div></div>
+    <div class="hst"><div class="hst-n">10<sup>+</sup></div><div class="hst-l">Years Active</div></div>
+    <div class="hst"><div class="hst-n">60<sup>+</sup></div><div class="hst-l">Awards Won</div></div>
+    <div class="hst"><div class="hst-n">100<sup>%</sup></div><div class="hst-l">Satisfaction</div></div>
   </div>
-
-  <div class="hero-scroll">
-    <span>Scroll to explore</span>
-    <div class="scroll-line"></div>
+  <div class="scroll-cue">
+    <span class="scroll-cue-label">Scroll</span>
+    <div class="scroll-cue-track"><div class="scroll-cue-fill"></div></div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     ABOUT
-═══════════════════════════════════ -->
+<!-- ABOUT -->
 <section class="section" id="about">
   <div class="si">
     <div class="about-grid">
-
-      <div class="about-mosaic rvL">
-        <div class="mosaic-ring"></div>
-        <div class="mosaic-badge">
-          <div class="mb-n">10<span>+</span></div>
-          <div class="mb-l">Years of Artistry</div>
+      <div class="about-collage rvL">
+        <div class="ac-ring"></div>
+        <div class="ac-dot-grid"></div>
+        <div class="ac-badge rv" style="transition-delay:.3s">
+          <div class="ac-badge-n">10<sup>+</sup></div>
+          <div class="ac-badge-l">Years of Artistry</div>
         </div>
-        <div class="mosaic-main">
-          <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=800&q=85" alt="The Sundaram Studio photographer" loading="lazy">
+        <div class="ac-main">
+          <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=900&q=85" alt="Sundaram Studio photographer" loading="lazy">
         </div>
-        <div class="mosaic-float">
-          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=400&q=80" alt="Behind the scenes" loading="lazy">
+        <div class="ac-float">
+          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=500&q=80" alt="Wedding moment" loading="lazy">
         </div>
       </div>
-
       <div class="rvR" style="transition-delay:.15s">
         <span class="eyebrow">Our Story</span>
-        <h2 class="sec-title">Where Every Frame Becomes <em>Eternal</em></h2>
-        <div class="grad-rule"></div>
-        <p class="sec-body">
-          The Sundaram Studio was born from a deep-rooted passion for visual storytelling. We are a dedicated team of professional photographers who believe that every moment — no matter how fleeting — deserves to be captured with honesty, beauty and artistic intention.
-        </p>
-        <p class="sec-body" style="margin-top:14px">
-          From the grandeur of wedding ceremonies and the romance of pre-wedding shoots to energetic events and intimate portraits — we approach every assignment with the same unwavering commitment to craft, creativity and connection.
-        </p>
-        <div class="about-chips rv" style="transition-delay:.3s">
-          <span class="chip"><span class="chip-icon">📷</span>Pro Equipment</span>
-          <span class="chip"><span class="chip-icon">🎨</span>Creative Vision</span>
-          <span class="chip"><span class="chip-icon">⚡</span>Fast Delivery</span>
-          <span class="chip"><span class="chip-icon">💜</span>Passionate Team</span>
-          <span class="chip"><span class="chip-icon">💰</span>Affordable</span>
-          <span class="chip"><span class="chip-icon">✅</span>Reliable</span>
+        <h2 class="sec-title">Where Every Frame<br>Becomes <em>Eternal</em></h2>
+        <div class="grad-bar"></div>
+        <p class="sec-body">The Sundaram Studio was founded on a powerful belief — that every moment deserves to be witnessed with honesty and beauty. We are a dedicated team of professional photographers who bring deep artistic intention to every assignment.</p>
+        <p class="sec-body" style="margin-top:14px">From the grandeur of wedding ceremonies and the intimacy of pre-wedding narratives to energetic corporate events and expressive portraits — we approach each session with creativity, technical mastery and genuine human warmth.</p>
+        <div class="about-chips rv" style="transition-delay:.35s">
+          <span class="chip"><span class="chip-i">📷</span> Pro Equipment</span>
+          <span class="chip"><span class="chip-i">🎨</span> Creative Vision</span>
+          <span class="chip"><span class="chip-i">⚡</span> Fast Delivery</span>
+          <span class="chip"><span class="chip-i">💜</span> Passionate Team</span>
+          <span class="chip"><span class="chip-i">💰</span> Affordable</span>
+          <span class="chip"><span class="chip-i">✅</span> Reliable</span>
         </div>
-        <div style="margin-top:32px">
-          <a href="#contact" class="btn btn-purple">Book a Session</a>
-        </div>
+        <div style="margin-top:32px"><a href="#contact" class="btn btn-primary">Book Your Session</a></div>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     SERVICES
-═══════════════════════════════════ -->
+<!-- SERVICES -->
 <section class="section" id="services">
   <div class="si">
-    <div class="svc-header rv">
+    <div class="svc-hdr rv">
       <span class="eyebrow">What We Offer</span>
-      <h2 class="sec-title">Our <em>Services</em></h2>
-      <p class="sec-body" style="margin:0 auto;text-align:center">Beautifully crafted photography experiences for every milestone.</p>
+      <h2 class="sec-title">Our <em>Photography</em> Services</h2>
+      <p class="sec-body" style="margin:0 auto;text-align:center">Every service crafted to preserve your most precious memories with artistry.</p>
     </div>
     <div class="svc-grid">
-      <div class="svc-card rv" style="transition-delay:.05s">
-        <div class="svc-ico-wrap">💍</div>
-        <div class="svc-name">Wedding Photography</div>
-        <p class="svc-desc">Full-day cinematic coverage — rituals, emotions, candid laughter and grand celebrations, crafted into an album you'll treasure forever.</p>
-      </div>
-      <div class="svc-card rv" style="transition-delay:.1s">
-        <div class="svc-ico-wrap">🌹</div>
-        <div class="svc-name">Pre-Wedding Photography</div>
-        <p class="svc-desc">Romantic, editorial-style shoots in curated locations — a visual love story to treasure before the big day.</p>
-      </div>
-      <div class="svc-card rv" style="transition-delay:.15s">
-        <div class="svc-ico-wrap">🎉</div>
-        <div class="svc-name">Event Photography</div>
-        <p class="svc-desc">Corporate gatherings, birthdays, receptions and milestones — every significant moment documented with energy and precision.</p>
-      </div>
-      <div class="svc-card rv" style="transition-delay:.2s">
-        <div class="svc-ico-wrap">🎭</div>
-        <div class="svc-name">Portrait Photography</div>
-        <p class="svc-desc">Expressive individual and family portraits that reveal true character through natural light, honest composition and artistic direction.</p>
-      </div>
-      <div class="svc-card rv" style="transition-delay:.25s">
-        <div class="svc-ico-wrap">🏛️</div>
-        <div class="svc-name">Studio Photoshoots</div>
-        <p class="svc-desc">Controlled studio environments with professional lighting — perfect for portfolios, products, fashion and creative concepts.</p>
-      </div>
+      <div class="svc-card rv" style="transition-delay:.05s"><div class="svc-ico">💍</div><div class="svc-name">Wedding Photography</div><p class="svc-desc">Full cinematic coverage from rituals and vows to grand celebrations — crafted into an album you'll cherish for life.</p></div>
+      <div class="svc-card rv" style="transition-delay:.1s"><div class="svc-ico">🌹</div><div class="svc-name">Pre-Wedding Photography</div><p class="svc-desc">Romantic, editorial-style narratives in stunning locations — a visual love story before the big day.</p></div>
+      <div class="svc-card rv" style="transition-delay:.15s"><div class="svc-ico">🎉</div><div class="svc-name">Event Photography</div><p class="svc-desc">Birthdays, corporate events, receptions and milestones — every moment captured with energy and precision.</p></div>
+      <div class="svc-card rv" style="transition-delay:.2s"><div class="svc-ico">🎭</div><div class="svc-name">Portrait Photography</div><p class="svc-desc">Expressive portraits that reveal true character through light, composition and authentic expression.</p></div>
+      <div class="svc-card rv" style="transition-delay:.25s"><div class="svc-ico">🏛️</div><div class="svc-name">Studio Photoshoots</div><p class="svc-desc">Professional studio sessions with expert lighting — for portfolios, fashion and creative concepts.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     GALLERY
-═══════════════════════════════════ -->
+<!-- GALLERY -->
 <section class="section" id="gallery">
   <div class="si">
-    <div class="rv">
-      <span class="eyebrow">Our Portfolio</span>
-      <h2 class="sec-title">A Glimpse of Our <em class="teal">Work</em></h2>
-    </div>
-
+    <div class="rv"><span class="eyebrow">Our Portfolio</span><h2 class="sec-title">A Glimpse of Our <span class="teal">Work</span></h2></div>
     <div class="gal-tabs rv" style="transition-delay:.1s">
       <button class="tab active" data-cat="all">All Photos</button>
       <button class="tab" data-cat="wedding">Wedding</button>
@@ -1097,193 +809,88 @@ footer{
       <button class="tab" data-cat="events">Events</button>
       <button class="tab" data-cat="portraits">Portraits</button>
     </div>
-
-    <div class="gal-grid rv" style="transition-delay:.2s" id="galGrid">
-
-      <!-- Wedding images -->
-      <div class="gal-item" data-cat="wedding" data-src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=88" data-label="Wedding">
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80" alt="Wedding photography" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Wedding</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="prewedding" data-src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=1400&q=88" data-label="Pre-Wedding">
-        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=700&q=80" alt="Pre-wedding shoot" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Pre-Wedding</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="portraits" data-src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1400&q=88" data-label="Portrait">
-        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&q=80" alt="Portrait photography" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Portrait</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="events" data-src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400&q=88" data-label="Event">
-        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&q=80" alt="Event photography" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Event</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="wedding" data-src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1400&q=88" data-label="Wedding Ceremony">
-        <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=700&q=80" alt="Wedding ceremony" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Wedding</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="prewedding" data-src="https://images.unsplash.com/photo-1501901609772-df0848060b33?w=1400&q=88" data-label="Couple Shoot">
-        <img src="https://images.unsplash.com/photo-1501901609772-df0848060b33?w=700&q=80" alt="Couple shoot" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Pre-Wedding</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="portraits" data-src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=1400&q=88" data-label="Portrait">
-        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=700&q=80" alt="Woman portrait" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Portrait</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="events" data-src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=88" data-label="Celebration">
-        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=700&q=80" alt="Event celebration" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Event</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="wedding" data-src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1400&q=88" data-label="Wedding Portrait">
-        <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&q=80" alt="Wedding portrait" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Wedding</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="portraits" data-src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=1400&q=88" data-label="Portrait Session">
-        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=700&q=80" alt="Portrait session" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Portrait</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="prewedding" data-src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1400&q=88" data-label="Romantic Couple">
-        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700&q=80" alt="Romantic couple" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Pre-Wedding</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="events" data-src="https://images.unsplash.com/photo-1464932026461-9c8c9b4fd5ed?w=1400&q=88" data-label="Event Candid">
-        <img src="https://images.unsplash.com/photo-1464932026461-9c8c9b4fd5ed?w=700&q=80" alt="Event candid" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Event</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="wedding" data-src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=1400&q=88" data-label="Wedding Candid">
-        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=700&q=80" alt="Wedding candid" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Wedding</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="portraits" data-src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=1400&q=88" data-label="Male Portrait">
-        <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=700&q=80" alt="Male portrait" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Portrait</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
-      <div class="gal-item" data-cat="prewedding" data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1400&q=88" data-label="Pre-Wedding Outdoors">
-        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&q=80" alt="Pre-wedding outdoors" loading="lazy">
-        <div class="gal-overlay"><span class="gal-cat-label">Pre-Wedding</span><div class="gal-mag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div>
-      </div>
-
+    <div class="gal-grid rv" id="galGrid" style="transition-delay:.2s">
+      <div class="gal-item" data-cat="wedding" data-src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=88" data-label="Wedding — Candid Joy"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80" alt="Wedding" loading="lazy"><div class="gal-hover"><span class="gal-label">Wedding</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="prewedding" data-src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=1400&q=88" data-label="Pre-Wedding — Romance"><img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=700&q=80" alt="Pre-wedding" loading="lazy"><div class="gal-hover"><span class="gal-label">Pre-Wedding</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="portraits" data-src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1400&q=88" data-label="Portrait — Natural Light"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&q=80" alt="Portrait" loading="lazy"><div class="gal-hover"><span class="gal-label">Portrait</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="events" data-src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400&q=88" data-label="Event — Grand Celebration"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&q=80" alt="Event" loading="lazy"><div class="gal-hover"><span class="gal-label">Event</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="wedding" data-src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1400&q=88" data-label="Wedding — First Dance"><img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=700&q=80" alt="Wedding ceremony" loading="lazy"><div class="gal-hover"><span class="gal-label">Wedding</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="prewedding" data-src="https://images.unsplash.com/photo-1501901609772-df0848060b33?w=1400&q=88" data-label="Pre-Wedding — Outdoor"><img src="https://images.unsplash.com/photo-1501901609772-df0848060b33?w=700&q=80" alt="Couple" loading="lazy"><div class="gal-hover"><span class="gal-label">Pre-Wedding</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="portraits" data-src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=1400&q=88" data-label="Portrait — Editorial"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=700&q=80" alt="Portrait" loading="lazy"><div class="gal-hover"><span class="gal-label">Portrait</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="events" data-src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=1400&q=88" data-label="Event — Corporate"><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=700&q=80" alt="Corporate event" loading="lazy"><div class="gal-hover"><span class="gal-label">Event</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="wedding" data-src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1400&q=88" data-label="Wedding — Couple Portrait"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&q=80" alt="Wedding couple" loading="lazy"><div class="gal-hover"><span class="gal-label">Wedding</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="portraits" data-src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=1400&q=88" data-label="Portrait — Golden Hour"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=700&q=80" alt="Golden hour portrait" loading="lazy"><div class="gal-hover"><span class="gal-label">Portrait</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="prewedding" data-src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1400&q=88" data-label="Pre-Wedding — Intimate"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700&q=80" alt="Intimate couple" loading="lazy"><div class="gal-hover"><span class="gal-label">Pre-Wedding</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="wedding" data-src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=1400&q=88" data-label="Wedding — Details"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=700&q=80" alt="Wedding details" loading="lazy"><div class="gal-hover"><span class="gal-label">Wedding</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="portraits" data-src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=1400&q=88" data-label="Portrait — Contemporary"><img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=700&q=80" alt="Portrait" loading="lazy"><div class="gal-hover"><span class="gal-label">Portrait</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="prewedding" data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1400&q=88" data-label="Pre-Wedding — Nature"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&q=80" alt="Nature shoot" loading="lazy"><div class="gal-hover"><span class="gal-label">Pre-Wedding</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
+      <div class="gal-item" data-cat="events" data-src="https://images.unsplash.com/photo-1464932026461-9c8c9b4fd5ed?w=1400&q=88" data-label="Event — Festive"><img src="https://images.unsplash.com/photo-1464932026461-9c8c9b4fd5ed?w=700&q=80" alt="Festival" loading="lazy"><div class="gal-hover"><span class="gal-label">Event</span><div class="gal-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     WHY CHOOSE US
-═══════════════════════════════════ -->
+<!-- WHY CHOOSE US -->
 <section class="section" id="why">
   <div class="si why-inner">
-    <div class="why-header rv">
+    <div class="why-dots"></div>
+    <div class="why-hdr rv">
       <span class="eyebrow">Why Choose Us</span>
       <h2 class="sec-title">The <em>Sundaram</em> Difference</h2>
-      <p style="font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.85;max-width:520px;margin:0 auto">Five reasons why hundreds of clients trust us with their most cherished memories.</p>
+      <p style="font-size:.88rem;color:rgba(255,255,255,.6);line-height:1.88;max-width:520px;margin:0 auto">Five reasons clients across the region trust us with their most cherished memories.</p>
     </div>
     <div class="why-grid">
-      <div class="why-card rv" style="transition-delay:.05s">
-        <div class="why-ico">🎨</div>
-        <div class="why-title">Creative Style</div>
-        <p class="why-text">We compose with intentionality — light, geometry and emotion working together to create frames that feel cinematic and timeless.</p>
-      </div>
-      <div class="why-card rv" style="transition-delay:.1s">
-        <div class="why-ico">🎥</div>
-        <div class="why-title">Professional Equipment</div>
-        <p class="why-text">Full-frame mirrorless systems, prime lenses and studio strobes ensure flawless results in every lighting condition.</p>
-      </div>
-      <div class="why-card rv" style="transition-delay:.15s">
-        <div class="why-ico">🏅</div>
-        <div class="why-title">Experienced Team</div>
-        <p class="why-text">Over a decade of expertise photographing India's most beautiful moments — we know how to read and react to every scene.</p>
-      </div>
-      <div class="why-card rv" style="transition-delay:.2s">
-        <div class="why-ico">⚡</div>
-        <div class="why-title">Fast Photo Delivery</div>
-        <p class="why-text">Preview gallery within 24 hours of the session. Complete edited album delivered on schedule, every single time.</p>
-      </div>
-      <div class="why-card rv" style="transition-delay:.25s">
-        <div class="why-ico">💰</div>
-        <div class="why-title">Affordable Packages</div>
-        <p class="why-text">Premium quality photography made accessible — transparent pricing, flexible packages, no hidden charges.</p>
-      </div>
+      <div class="why-card rv" style="transition-delay:.05s"><div class="why-ico">🎨</div><div class="why-title">Creative Style</div><p class="why-text">We compose with intentionality — light, geometry and emotion working in harmony to create cinematic, timeless frames.</p></div>
+      <div class="why-card rv" style="transition-delay:.1s"><div class="why-ico">🎥</div><div class="why-title">Professional Equipment</div><p class="why-text">Full-frame mirrorless systems, prime lenses and studio strobes ensure flawless results in every lighting condition.</p></div>
+      <div class="why-card rv" style="transition-delay:.15s"><div class="why-ico">🏅</div><div class="why-title">Experienced Photographers</div><p class="why-text">Over a decade of expertise photographing India's most beautiful events — we read and react to every scene perfectly.</p></div>
+      <div class="why-card rv" style="transition-delay:.2s"><div class="why-ico">⚡</div><div class="why-title">Fast Photo Delivery</div><p class="why-text">Preview gallery within 24 hours of your session. Complete edited album delivered on schedule, every single time.</p></div>
+      <div class="why-card rv" style="transition-delay:.25s"><div class="why-ico">💰</div><div class="why-title">Affordable Packages</div><p class="why-text">Premium-quality photography made accessible — transparent pricing, flexible packages and zero hidden charges.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     TESTIMONIALS
-═══════════════════════════════════ -->
+<!-- TESTIMONIALS -->
 <section class="section" id="testimonials">
   <div class="si">
-    <div class="testi-header rv">
-      <span class="eyebrow">Client Love</span>
-      <h2 class="sec-title">What Our <em>Clients Say</em></h2>
-    </div>
+    <div class="testi-hdr rv"><span class="eyebrow">Client Love</span><h2 class="sec-title">What Our <em>Clients Say</em></h2></div>
     <div class="testi-grid">
-
       <div class="testi-card rv" style="transition-delay:.05s">
-        <div class="t-stars"><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span></div>
-        <p class="t-text">"Our wedding album is the most beautiful thing we own. The Sundaram Studio captured feelings we didn't even know we were expressing — every photo is pure magic."</p>
-        <div class="t-person">
-          <div class="t-avatar">P</div>
-          <div><div class="t-name">Priya &amp; Arjun Nair</div><div class="t-type">Wedding Photography</div></div>
-        </div>
+        <div class="t-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="t-text">"Our wedding album is genuinely the most beautiful thing we own. The Sundaram Studio captured feelings we didn't even know we were expressing — pure magic."</p>
+        <div class="t-person"><div class="t-av">P</div><div><div class="t-name">Priya &amp; Arjun Nair</div><div class="t-type">Wedding Photography</div></div></div>
       </div>
-
       <div class="testi-card rv" style="transition-delay:.1s">
-        <div class="t-stars"><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span></div>
-        <p class="t-text">"The pre-wedding shoot was absolutely dreamy. They made us feel so at ease, and the photos look like they're straight out of a Bollywood film. Highly recommend!"</p>
-        <div class="t-person">
-          <div class="t-avatar">K</div>
-          <div><div class="t-name">Kavya &amp; Vivek Menon</div><div class="t-type">Pre-Wedding Shoot</div></div>
-        </div>
+        <div class="t-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="t-text">"The pre-wedding shoot was absolutely dreamy. They made us so comfortable and the photos look straight out of a high-end fashion editorial. Highly recommend!"</p>
+        <div class="t-person"><div class="t-av">K</div><div><div class="t-name">Kavya &amp; Vivek Menon</div><div class="t-type">Pre-Wedding Shoot</div></div></div>
       </div>
-
       <div class="testi-card rv" style="transition-delay:.15s">
-        <div class="t-stars"><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span></div>
-        <p class="t-text">"We booked them for our daughter's birthday celebration — the candid shots were incredible! The entire family was captured naturally and the edits were stunning."</p>
-        <div class="t-person">
-          <div class="t-avatar">R</div>
-          <div><div class="t-name">Rajan Pillai &amp; Family</div><div class="t-type">Event Photography</div></div>
-        </div>
+        <div class="t-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="t-text">"Hired them for our daughter's birthday celebration — the candid shots were stunning. The whole family looked so natural and the editing was beautifully warm."</p>
+        <div class="t-person"><div class="t-av">R</div><div><div class="t-name">Rajan Pillai &amp; Family</div><div class="t-type">Event Photography</div></div></div>
       </div>
-
       <div class="testi-card rv" style="transition-delay:.2s">
-        <div class="t-stars"><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span></div>
-        <p class="t-text">"My portfolio shoot at The Sundaram Studio was exceptional. Professional lighting, great direction, fast delivery — I landed my first campaign with those photos!"</p>
-        <div class="t-person">
-          <div class="t-avatar">A</div>
-          <div><div class="t-name">Anjali Krishnan</div><div class="t-type">Studio Portfolio Shoot</div></div>
-        </div>
+        <div class="t-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="t-text">"My portfolio shoot was exceptional — great lighting, creative direction and fast delivery. I landed my first campaign using those photos!"</p>
+        <div class="t-person"><div class="t-av">A</div><div><div class="t-name">Anjali Krishnan</div><div class="t-type">Studio Portfolio Shoot</div></div></div>
       </div>
-
     </div>
   </div>
 </section>
 
 <!-- CTA BAND -->
 <div class="cta-band">
-  <div class="cta-band-img"></div>
+  <div class="cta-band-bg"></div>
+  <div class="cta-band-scrim"></div>
   <div class="cta-inner rv">
-    <span style="display:inline-flex;align-items:center;gap:10px;font-family:var(--ff-h);font-size:.58rem;font-weight:700;letter-spacing:.44em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:14px">
-      <span style="width:24px;height:2px;background:rgba(255,255,255,.4);border-radius:1px;display:block"></span>
-      Book Your Session
+    <span style="display:inline-flex;align-items:center;gap:10px;font-family:var(--ff-h);font-size:.56rem;font-weight:700;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px">
+      <span style="width:24px;height:1.5px;background:rgba(255,255,255,.4);display:block;border-radius:1px"></span>
+      Let's Create Together
     </span>
     <h2>Ready to Create <em>Timeless Memories?</em></h2>
-    <p>Send us a message on WhatsApp and let's start planning the perfect shoot for you.</p>
+    <p>One message is all it takes. Reach us directly on WhatsApp and let's start planning the perfect session for you.</p>
     <div class="cta-btns">
       <a href="https://wa.me/917976163784?text=Hi%2C%20I%20want%20to%20book%20a%20shoot%20with%20The%20Sundaram%20Studio!" target="_blank" rel="noopener" class="btn btn-wa">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Book on WhatsApp
       </a>
       <a href="#contact" class="btn btn-white">Send an Enquiry</a>
@@ -1291,61 +898,31 @@ footer{
   </div>
 </div>
 
-<!-- ═══════════════════════════════════
-     CONTACT
-═══════════════════════════════════ -->
+<!-- CONTACT -->
 <section class="section" id="contact">
   <div class="si">
-    <div class="rv" style="text-align:center;margin-bottom:52px">
+    <div class="rv" style="text-align:center;margin-bottom:56px">
       <span class="eyebrow">Get in Touch</span>
-      <h2 class="sec-title">Let's <em>Connect</em></h2>
+      <h2 class="sec-title">Let's <span class="coral">Connect</span></h2>
     </div>
-    <div class="contact-wrap">
-
-      <!-- Info + Map -->
+    <div class="contact-grid">
       <div class="rvL">
-        <div class="ci-list">
-          <div class="ci-row">
-            <div class="ci-ico">📞</div>
-            <div class="ci-txt">
-              <strong>Phone / WhatsApp</strong>
-              <a href="tel:+917976163784">+91 79761 63784</a>
-            </div>
-          </div>
-          <div class="ci-row">
-            <div class="ci-ico">📍</div>
-            <div class="ci-txt">
-              <strong>Google Business</strong>
-              <a href="https://share.google/mC8fIB2Jl9u13Ns9z" target="_blank" rel="noopener">View our Google Business Profile →</a>
-            </div>
-          </div>
-          <div class="ci-row">
-            <div class="ci-ico">🕐</div>
-            <div class="ci-txt">
-              <strong>Studio Hours</strong>
-              <span>Monday – Sunday &nbsp;·&nbsp; 9:00 AM – 8:00 PM</span>
-            </div>
-          </div>
+        <h3 class="ci-header">Studio <em>Information</em></h3>
+        <div class="grad-bar"></div>
+        <div class="ci-items">
+          <div class="ci-row"><div class="ci-ico">📞</div><div class="ci-body"><strong>Phone / WhatsApp</strong><a href="tel:+917976163784">+91 79761 63784</a></div></div>
+          <div class="ci-row"><div class="ci-ico">📍</div><div class="ci-body"><strong>Google Business Profile</strong><a href="https://share.google/mC8fIB2Jl9u13Ns9z" target="_blank" rel="noopener">View Our Google Business Profile →</a></div></div>
+          <div class="ci-row"><div class="ci-ico">🕐</div><div class="ci-body"><strong>Studio Hours</strong><span>Monday – Sunday &nbsp;·&nbsp; 9:00 AM – 8:00 PM</span></div></div>
         </div>
-        <div class="map-frame">
-          <iframe src="https://maps.google.com/maps?q=The+Sundaram+Studio+Photography&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="The Sundaram Studio Location"></iframe>
-        </div>
+        <div class="map-box"><iframe src="https://maps.google.com/maps?q=Photography+Studio&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="The Sundaram Studio Location"></iframe></div>
       </div>
-
-      <!-- WhatsApp Form -->
       <div class="rvR" style="transition-delay:.15s">
         <div class="form-card">
           <h3 class="fc-title">Send a <em>Message</em></h3>
-          <p class="fc-sub">Fill in the form and hit Submit — your inquiry will open directly in WhatsApp for an instant response from our team.</p>
+          <p class="fc-sub">Fill in the form and tap Submit — your enquiry will open directly in WhatsApp for an instant reply from our team.</p>
           <form id="waForm" novalidate>
-            <div class="fg">
-              <label for="f-name">Your Name</label>
-              <input type="text" id="f-name" placeholder="e.g. Meera Krishnan" required>
-            </div>
-            <div class="fg">
-              <label for="f-phone">Phone Number</label>
-              <input type="tel" id="f-phone" placeholder="+91 98765 43210" required>
-            </div>
+            <div class="fg"><label for="f-name">Your Name</label><input type="text" id="f-name" placeholder="e.g. Meera Krishnan" required></div>
+            <div class="fg"><label for="f-phone">Phone Number</label><input type="tel" id="f-phone" placeholder="+91 98765 43210" required></div>
             <div class="fg">
               <label for="f-type">Type of Shoot</label>
               <select id="f-type" required>
@@ -1358,11 +935,8 @@ footer{
                 <option>Other</option>
               </select>
             </div>
-            <div class="fg">
-              <label for="f-msg">Message</label>
-              <textarea id="f-msg" placeholder="Tell us your shoot date, location, special requirements…"></textarea>
-            </div>
-            <button type="submit" class="wa-btn-submit">
+            <div class="fg"><label for="f-msg">Message</label><textarea id="f-msg" placeholder="Tell us your shoot date, location, special requirements…"></textarea></div>
+            <button type="submit" class="wa-submit">
               <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               Send via WhatsApp
             </button>
@@ -1370,122 +944,67 @@ footer{
           </form>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     FOOTER
-═══════════════════════════════════ -->
+<!-- FOOTER -->
 <footer>
-  <div class="footer-logo">The <em>Sundaram</em> Studio</div>
-  <div class="footer-sub">Photography &amp; Cinematics</div>
-  <nav class="footer-nav">
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#why">Why Us</a>
-    <a href="#testimonials">Reviews</a>
-    <a href="#contact">Contact</a>
+  <div class="ft-logo">The <em>Sundaram</em> Studio</div>
+  <div class="ft-sub">Photography &amp; Cinematics · Timeless Moments</div>
+  <nav class="ft-nav">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a>
+    <a href="#why">Why Us</a><a href="#testimonials">Reviews</a><a href="#contact">Contact</a>
     <a href="https://share.google/mC8fIB2Jl9u13Ns9z" target="_blank" rel="noopener">Google Business</a>
   </nav>
-  <div class="footer-copy">
-    © 2025 The Sundaram Studio. All rights reserved. &nbsp;·&nbsp;
-    <a href="tel:+917976163784">+91 79761 63784</a>
-  </div>
+  <div class="ft-copy">© 2025 The Sundaram Studio. All rights reserved. &nbsp;·&nbsp;<a href="tel:+917976163784">+91 79761 63784</a></div>
 </footer>
 
-<!-- Floating WA -->
+<!-- FAB -->
 <a href="https://wa.me/917976163784?text=Hi%2C%20I%20want%20to%20book%20a%20shoot%20with%20The%20Sundaram%20Studio!" class="wa-fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
-  <div class="lb-wrap">
+  <div class="lb-inner">
     <img id="lbImg" src="" alt="">
     <button class="lb-close" id="lbClose">✕</button>
-    <div class="lb-caption" id="lbCap"></div>
+    <div class="lb-cap" id="lbCap"></div>
   </div>
 </div>
 
 <script>
-/* ─── STICKY HEADER ─── */
-const hdr = document.getElementById('siteHeader');
-window.addEventListener('scroll', () => {
-  hdr.classList.toggle('stuck', scrollY > 70);
-}, { passive:true });
-
-/* ─── MOBILE NAV ─── */
-const tog = document.getElementById('navToggle');
-const mob = document.getElementById('mobNav');
-const ov  = document.getElementById('overlay');
-function closeNav(){ tog.classList.remove('on'); mob.classList.remove('open'); ov.classList.remove('show'); document.body.style.overflow=''; }
-tog.addEventListener('click', () => {
-  const o = mob.classList.toggle('open');
-  tog.classList.toggle('on', o); ov.classList.toggle('show', o);
-  document.body.style.overflow = o ? 'hidden' : '';
-});
-ov.addEventListener('click', closeNav);
-mob.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
-
-/* ─── SCROLL REVEAL ─── */
-const revEls = document.querySelectorAll('.rv,.rvL,.rvR,.rvS');
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold:.1 });
-revEls.forEach(el => io.observe(el));
-
-/* ─── GALLERY TABS ─── */
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', function(){
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    this.classList.add('active');
-    const cat = this.dataset.cat;
-    document.querySelectorAll('.gal-item').forEach(item => {
-      item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
-    });
-  });
-});
-
-/* ─── LIGHTBOX ─── */
-const lb    = document.getElementById('lightbox');
-const lbImg = document.getElementById('lbImg');
-const lbCap = document.getElementById('lbCap');
-document.querySelectorAll('.gal-item').forEach(item => {
-  item.addEventListener('click', () => {
-    lbImg.src = item.dataset.src;
-    lbImg.alt = item.dataset.label || '';
-    lbCap.textContent = item.dataset.label || '';
-    lb.classList.add('show');
-    document.body.style.overflow = 'hidden';
-  });
-});
-const closeLb = () => { lb.classList.remove('show'); document.body.style.overflow = ''; lbImg.src = ''; };
-document.getElementById('lbClose').addEventListener('click', closeLb);
-lb.addEventListener('click', e => { if(e.target === lb) closeLb(); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLb(); });
-
-/* ─── WHATSAPP FORM ─── */
-document.getElementById('waForm').addEventListener('submit', function(e){
+const hdr=document.getElementById('siteHeader');
+window.addEventListener('scroll',()=>hdr.classList.toggle('stuck',scrollY>72),{passive:true});
+const burger=document.getElementById('navBurger'),mob=document.getElementById('mobNav'),ov=document.getElementById('overlay');
+const closeNav=()=>{burger.classList.remove('open');mob.classList.remove('open');ov.classList.remove('show');document.body.style.overflow=''};
+burger.addEventListener('click',()=>{const o=mob.classList.toggle('open');burger.classList.toggle('open',o);ov.classList.toggle('show',o);document.body.style.overflow=o?'hidden':''});
+ov.addEventListener('click',closeNav);mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv,.rvL,.rvR').forEach(el=>io.observe(el));
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));this.classList.add('active');
+  const cat=this.dataset.cat;
+  document.querySelectorAll('.gal-item').forEach(item=>{item.style.display=(cat==='all'||item.dataset.cat===cat)?'':'none'});
+}));
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+const closeLb=()=>{lb.classList.remove('show');document.body.style.overflow='';lbImg.src=''};
+document.querySelectorAll('.gal-item').forEach(item=>item.addEventListener('click',()=>{lbImg.src=item.dataset.src;lbImg.alt=item.dataset.label||'';lbCap.textContent=item.dataset.label||'';lb.classList.add('show');document.body.style.overflow='hidden'}));
+document.getElementById('lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+document.getElementById('waForm').addEventListener('submit',function(e){
   e.preventDefault();
-  const name  = document.getElementById('f-name').value.trim();
-  const phone = document.getElementById('f-phone').value.trim();
-  const type  = document.getElementById('f-type').value;
-  const msg   = document.getElementById('f-msg').value.trim();
-  if(!name || !phone || !type){ alert('Please fill in your name, phone number and shoot type.'); return; }
-  const text =
-    `*New Inquiry from The Sundaram Studio Website* 📸\n\n` +
-    `*Name:* ${name}\n` +
-    `*Phone:* ${phone}\n` +
-    `*Shoot Type:* ${type}\n` +
-    `*Message:* ${msg || '—'}`;
-  window.open(`https://wa.me/917976163784?text=${encodeURIComponent(text)}`, '_blank');
-  const ok = document.getElementById('formOk');
-  ok.style.display = 'block';
-  this.reset();
-  setTimeout(() => ok.style.display = 'none', 6000);
+  const name=document.getElementById('f-name').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const type=document.getElementById('f-type').value;
+  const msg=document.getElementById('f-msg').value.trim();
+  if(!name||!phone||!type){alert('Please fill in your name, phone number and shoot type.');return}
+  const text=`*New Inquiry from The Sundaram Studio Website* 📸\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Shoot Type:* ${type}\n*Message:* ${msg||'—'}`;
+  window.open(`https://wa.me/917976163784?text=${encodeURIComponent(text)}`,'_blank');
+  const ok=document.getElementById('formOk');ok.style.display='block';this.reset();
+  setTimeout(()=>ok.style.display='none',6000);
 });
 </script>
 </body>
